@@ -255,7 +255,7 @@ def load_settings() -> Settings:
     s = Settings(
         env=get("APP_ENV", "development").strip().lower(),
         base_url=get("APP_BASE_URL", "http://localhost:8000").rstrip("/"),
-        allowed_hosts=tuple(x.strip() for x in get("APP_ALLOWED_HOSTS", "localhost,127.0.0.1").split(",") if x.strip()),
+        allowed_hosts=tuple(x.strip() for x in get("APP_ALLOWED_HOSTS", "localhost,0.0.0.0").split(",") if x.strip()),
         database_url=get("DATABASE_URL", "sqlite:///./data/zttato.db"),
         encryption_key=get("APP_ENCRYPTION_KEY", ""),
         client_key=get("TIKTOK_CLIENT_KEY", ""),

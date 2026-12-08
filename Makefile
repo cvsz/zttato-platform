@@ -115,6 +115,6 @@ ps: ## Display container status and ports
 
 health: ## Check live and ready HTTP health endpoints of the running app
 	@echo "Checking /health/live..."
-	@curl -s -o /dev/null -w "Live: %{http_code}\n" -H "Host: zttato.zeaz.dev" http://127.0.0.1:8000/health/live || echo "Live check failed"
+	@curl -s -o /dev/null -w "Live: %{http_code}\n" -H "Host: zttato.zeaz.dev" http://0.0.0.0:8000/health/live || echo "Live check failed"
 	@echo "Checking /health/ready..."
-	@curl -s -o /dev/null -w "Ready: %{http_code}\n" -H "Host: zttato.zeaz.dev" http://127.0.0.1:8000/health/ready || echo "Ready check failed"
+	@curl -s -o /dev/null -w "Ready: %{http_code}\n" -H "Host: zttato.zeaz.dev" http://0.0.0.0:8000/health/ready || echo "Ready check failed"
